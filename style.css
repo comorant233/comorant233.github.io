@@ -146,7 +146,156 @@ a {
 
 /* Hero */
 .hero {
-  padding: 88px 0 64px;
+  padding: 72px 0 56px;
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  gap: 36px;
+  align-items: center;
+}
+
+.hero-text { min-width: 0; }
+
+.hero-title {
+  font-size: clamp(38px, 4.8vw, 56px);
+}
+
+/* Pelican benchmark card */
+.pelican-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  box-shadow: var(--shadow);
+  overflow: hidden;
+  transition: border-color 0.15s ease;
+}
+
+.pelican-card:hover {
+  border-color: color-mix(in srgb, var(--accent) 40%, var(--border));
+}
+
+.pelican-bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--border);
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.pelican-dots {
+  display: inline-flex;
+  gap: 5px;
+}
+
+.pelican-dots i {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.pelican-dots i:nth-child(1) { background: #f06a5d; }
+.pelican-dots i:nth-child(2) { background: #f5bf4f; }
+.pelican-dots i:nth-child(3) { background: #61c454; }
+
+.pelican-file { flex-grow: 1; }
+
+.pelican-pass {
+  font-size: 11px;
+  font-weight: 700;
+  padding: 0 7px;
+  border-radius: 999px;
+  color: #2b9348;
+  background: rgba(43, 147, 72, 0.1);
+  border: 1px solid rgba(43, 147, 72, 0.25);
+}
+
+.pelican-stage {
+  position: relative;
+  padding: 10px 12px 0;
+  cursor: pointer;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  border-radius: 0 0 10px 10px;
+}
+
+.pelican-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.pelican-bubble {
+  position: absolute;
+  top: 8px;
+  left: 50%;
+  z-index: 2;
+  transform: translate(-50%, 6px);
+  opacity: 0;
+  pointer-events: none;
+  white-space: nowrap;
+  font-size: 12.5px;
+  font-weight: 600;
+  line-height: 1.5;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--text);
+  border: 1.5px solid var(--accent);
+  box-shadow: var(--shadow);
+  transition: opacity 0.18s ease, transform 0.18s ease;
+}
+
+.pelican-bubble::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: -6px;
+  width: 9px;
+  height: 9px;
+  margin-left: -5px;
+  background: var(--surface);
+  border-right: 1.5px solid var(--accent);
+  border-bottom: 1.5px solid var(--accent);
+  transform: rotate(45deg);
+}
+
+.pelican-bubble.show {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+.pelican-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 9px 14px;
+  border-top: 1px solid var(--border);
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.pelican-foot .prompt { margin-right: 4px; }
+
+.pelican-tip {
+  flex-shrink: 0;
+  color: var(--accent);
+}
+
+.svg-cloud-a { animation: svg-cloud 7s ease-in-out infinite alternate; }
+.svg-cloud-b { animation: svg-cloud 9s ease-in-out infinite alternate-reverse; }
+
+.svg-speed { animation: svg-speed 0.45s ease-in-out infinite; }
+
+@keyframes svg-cloud { from { transform: translateX(-8px); } to { transform: translateX(8px); } }
+@keyframes svg-speed { 0%, 100% { opacity: 0.25; } 50% { opacity: 0.65; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .svg-cloud-a, .svg-cloud-b, .svg-speed { animation: none; }
 }
 
 .eyebrow {
@@ -422,6 +571,11 @@ a {
 :focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 3px;
+}
+
+@media (max-width: 900px) {
+  .hero { grid-template-columns: 1fr; gap: 28px; }
+  .pelican-card { max-width: 460px; }
 }
 
 @media (max-width: 640px) {
