@@ -280,6 +280,9 @@
     <div class="beagle-bar">
       <span class="beagle-dots" aria-hidden="true"><i></i><i></i><i></i></span>
       <span class="beagle-file"><span class="bf-full">duodong.wer</span><span class="bf-short">duodong</span></span>
+      <button type="button" class="beagle-mute" id="beagle-mute" aria-pressed="true" title="开启音效（开启后点击小狗才会叫）" aria-label="开启比格音效">
+        <svg viewBox="0 0 14 14" width="12" height="12" aria-hidden="true"><path d="M1.4 5.2h2.5l3.3-2.7v9l-3.3-2.7H1.4z" fill="currentColor" stroke="currentColor" stroke-width="0.8" stroke-linejoin="round"/><path d="M10 5.4l2.4 3.2m0-3.2L10 8.6" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+      </button>
       <button type="button" class="beagle-toggle" id="beagle-toggle" aria-expanded="true" aria-controls="beagle-body" title="收起 / 展开" aria-label="收起或展开比格小窗">
         <svg viewBox="0 0 12 12" width="10" height="10" aria-hidden="true"><path d="M2 4.5L6 8.5L10 4.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
       </button>
@@ -613,6 +616,7 @@
       var pet = document.getElementById('beagle-pet');
       var bodyEl = document.getElementById('beagle-body');
       var toggleBtn = document.getElementById('beagle-toggle');
+      var muteBtn = document.getElementById('beagle-mute');
       var stage = document.getElementById('beagle-stage');
       var statusEl = document.getElementById('beagle-status');
       var comboEl = document.getElementById('beagle-combo');
@@ -631,6 +635,9 @@
       };
       var curPose = 'idle';
       var collapsed = false;
+      var muted = true;
+      var ICON_MUTED = '<svg viewBox="0 0 14 14" width="12" height="12" aria-hidden="true"><path d="M1.4 5.2h2.5l3.3-2.7v9l-3.3-2.7H1.4z" fill="currentColor" stroke="currentColor" stroke-width="0.8" stroke-linejoin="round"/><path d="M10 5.4l2.4 3.2m0-3.2L10 8.6" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>';
+      var ICON_SOUND = '<svg viewBox="0 0 14 14" width="12" height="12" aria-hidden="true"><path d="M1.4 5.2h2.5l3.3-2.7v9l-3.3-2.7H1.4z" fill="currentColor" stroke="currentColor" stroke-width="0.8" stroke-linejoin="round"/><path d="M9.3 4.8c1.4 1.2 1.4 3.2 0 4.4M11.2 3.2c2.1 2 2.1 5.6 0 7.6" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>';
       var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
       var SINGLES = ['wer1', 'wer2', 'wer3', 'wer4', 'wer5', 'wer6', 'wer7', 'wer8'];
@@ -683,6 +690,7 @@
       }
 
       function ensureAudio() {
+        if (muted) return;
         if (location.protocol === 'file:' || typeof fetch !== 'function') { useHtmlAudio = true; return; }
         try {
           var AC = window.AudioContext || window.webkitAudioContext;
@@ -713,9 +721,10 @@
 
       if (location.protocol !== 'file:' && typeof fetch === 'function') {
         var preDecode = function () {
+          if (muted) return;
           if (!window.OfflineAudioContext && !window.webkitOfflineAudioContext) return;
           ALL.forEach(function (name, idx) {
-            setTimeout(function () { decodeOne(name); }, idx * 40);
+            setTimeout(function () { if (!muted) decodeOne(name); }, idx * 40);
           });
         };
         if (document.readyState === 'complete') setTimeout(preDecode, 400);
@@ -723,7 +732,9 @@
       }
 
       function playHtmlWer(name, offsetSec, rate, vol) {
+        if (muted) return;
         setTimeout(function () {
+          if (muted) return;
           try {
             if (!htmlPools[name]) {
               htmlPools[name] = {
@@ -753,6 +764,7 @@
       }
 
       function scheduleBuffer(buf, offsetSec, rate, vol) {
+        if (muted) return 0;
         var now = dogCtx.currentTime;
         activeVoices = activeVoices.filter(function (v) { return v.end > now; });
         if (activeVoices.length >= 14) {
@@ -775,6 +787,7 @@
       }
 
       function playWer(name, offsetSec, rate, vol) {
+        if (muted) return 0;
         if (useHtmlAudio || !dogCtx) {
           playHtmlWer(name, offsetSec, rate, vol);
           return offsetSec + estDurFor(name) / rate;
@@ -792,6 +805,7 @@
         }
         var reqAt = performance.now();
         decodeOne(name).then(function (buf) {
+          if (muted) return;
           if (!buf) { playHtmlWer(name, 0, rate, vol); return; }
           if (performance.now() - reqAt > 600) return;
           if (dogCtx.state === 'suspended') { try { dogCtx.resume(); } catch (e) {} }
@@ -837,6 +851,7 @@
       }
 
       function playForClick(lv, curCombo) {
+        if (muted) return;
         var maxTail = 0;
         function sched(name, off, rate, vol, estSec) {
           var tail = playWer(name, off, rate, vol);
@@ -917,6 +932,58 @@
         });
       }
 
+      function silenceAll() {
+        var now = dogCtx ? dogCtx.currentTime : 0;
+        activeVoices.forEach(function (v) {
+          try {
+            v.gain.gain.cancelScheduledValues(now);
+            v.gain.gain.setValueAtTime(0, now);
+            v.src.stop(now);
+          } catch (e) {}
+        });
+        activeVoices = [];
+        if (masterGain && dogCtx) {
+          masterGain.gain.cancelScheduledValues(now);
+          masterGain.gain.setValueAtTime(0, now);
+        }
+        Object.keys(htmlPools).forEach(function (k) {
+          htmlPools[k].items.forEach(function (a) {
+            try { a.pause(); a.currentTime = 0; } catch (e) {}
+          });
+        });
+      }
+
+      function setMuted(next) {
+        muted = !!next;
+        if (muteBtn) {
+          muteBtn.innerHTML = muted ? ICON_MUTED : ICON_SOUND;
+          muteBtn.setAttribute('aria-pressed', muted ? 'true' : 'false');
+          muteBtn.classList.toggle('sound-on', !muted);
+          muteBtn.title = muted ? '开启音效（开启后点击小狗才会叫）' : '静音';
+          muteBtn.setAttribute('aria-label', muted ? '开启比格音效' : '对比格音效静音');
+        }
+        if (muted) {
+          silenceAll();
+        } else {
+          ensureAudio();
+          if (masterGain && dogCtx) {
+            var now = dogCtx.currentTime;
+            masterGain.gain.cancelScheduledValues(now);
+            masterGain.gain.setTargetAtTime(0.82, now, 0.01);
+          }
+          if (!useHtmlAudio && dogCtx) {
+            ALL.forEach(function (name) { decodeOne(name); });
+          }
+        }
+      }
+
+      if (muteBtn) {
+        muteBtn.addEventListener('click', function (e) {
+          e.stopPropagation();
+          setMuted(!muted);
+        });
+      }
+
       stage.addEventListener('pointerdown', function () { ensureAudio(); }, { passive: true });
       stage.addEventListener('touchstart', function () { ensureAudio(); }, { passive: true });
       stage.addEventListener('click', pokeBeagle);
@@ -957,7 +1024,7 @@
         squash += (0 - squash) * (1 - Math.exp(-dt * 18));
 
         var audioOpen = 0;
-        if (analyser && timeBuf && dogCtx && dogCtx.state === 'running') {
+        if (!muted && analyser && timeBuf && dogCtx && dogCtx.state === 'running') {
           analyser.getByteTimeDomainData(timeBuf);
           var sumSq = 0;
           for (var i = 0; i < timeBuf.length; i++) {

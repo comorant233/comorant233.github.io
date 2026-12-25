@@ -592,7 +592,7 @@ a {
   right: 14px;
   bottom: 12px;
   z-index: 20;
-  width: 148px;
+  width: 160px;
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: 12px;
@@ -614,9 +614,9 @@ a {
 .beagle-bar {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: 4px;
   height: 28px;
-  padding: 0 6px 0 9px;
+  padding: 0 5px 0 8px;
   border-bottom: 1px solid var(--border);
   font-family: var(--mono);
   font-size: 10.5px;
@@ -652,9 +652,10 @@ a {
   text-overflow: ellipsis;
 }
 
-.beagle-toggle {
+.beagle-toggle,
+.beagle-mute {
   flex-shrink: 0;
-  width: 20px;
+  width: 19px;
   height: 20px;
   padding: 0;
   border: 0;
@@ -668,14 +669,20 @@ a {
   transition: background 0.15s ease, color 0.15s ease, transform 0.2s ease;
 }
 
-.beagle-toggle:hover {
+.beagle-toggle:hover,
+.beagle-mute:hover {
   background: var(--accent-soft);
   color: var(--accent);
 }
 
-.beagle-toggle:focus-visible {
+.beagle-toggle:focus-visible,
+.beagle-mute:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 1px;
+}
+
+.beagle-mute.sound-on {
+  color: var(--accent);
 }
 
 .beagle-pet.collapsed .beagle-toggle svg {
@@ -772,6 +779,7 @@ a {
   .beagle-pet { right: 8px; bottom: 8px; width: 122px; }
   .bf-full { display: none; }
   .bf-short { display: inline; }
+  .beagle-dots { display: none; }
   .beagle-bar { height: 25px; font-size: 10px; }
   .beagle-stage { height: 94px; }
   .beagle-pose { height: 82px; bottom: 2px; }
@@ -781,5 +789,5 @@ a {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .beagle-pose img, .beagle-toggle { transition: none; }
+  .beagle-pose img, .beagle-toggle, .beagle-mute { transition: none; }
 }
