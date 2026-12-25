@@ -1,0 +1,30 @@
+Beagle barks & howls cut and normalized for this homepage pet (比格多栋 wer 音效).
+
+Sources from Freesound (https://freesound.org):
+
+1. wer1.mp3
+   - Source: "Beagle_Bark_Interior_Hard_Walls 08.wav" (ID 325481)
+   - Author: n_audioman (https://freesound.org/people/n_audioman/sounds/325481/)
+   - License: Creative Commons Attribution 4.0 (CC BY 4.0) https://creativecommons.org/licenses/by/4.0/
+   - Changes: trimmed, high-pass filtered at 115 Hz, loudness normalized, fades applied.
+
+2. mad2.mp3
+   - Source: "Beagle_Bark_Howl_Exterior 11.wav" (ID 325476)
+   - Author: n_audioman (https://freesound.org/people/n_audioman/sounds/325476/)
+   - License: Creative Commons Attribution 4.0 (CC BY 4.0) https://creativecommons.org/licenses/by/4.0/
+   - Changes: trimmed, high-pass filtered at 115 Hz, loudness normalized, fades applied.
+
+3. wer2.mp3, wer3.mp3, werwer1.mp3, mad1.mp3
+   - Source: "3_Beagle_Barking_Room_M.wav" (ID 498700)
+   - Author: 16G_Panska_Dolezal_Stepan (https://freesound.org/people/16G_Panska_Dolezal_Stepan/sounds/498700/)
+   - License: Creative Commons 0 (CC0 1.0 Public Domain) https://creativecommons.org/publicdomain/zero/1.0/
+
+4. wer4.mp3, wer5.mp3, wer6.mp3, werwer2.mp3
+   - Source: "Old beagle mutt barking and whining.wav" (ID 240330)
+   - Author: hotdogtornados (https://freesound.org/people/hotdogtornados/sounds/240330/)
+   - License: Creative Commons 0 (CC0 1.0 Public Domain) https://creativecommons.org/publicdomain/zero/1.0/
+
+5. mad3.mp3, mad4.mp3
+   - Source: "Beagle Howling.wav" (ID 456750)
+   - Author: frontiersoundfx (https://freesound.org/people/frontiersoundfx/sounds/456750/)
+   - License: Creative Commons 0 (CC0 1.0 Public Domain) https://creativecommons.org/publicdomain/zero/1.0/

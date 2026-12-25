@@ -585,3 +585,102 @@ a {
   .about-card { padding: 22px; }
   .section-head { flex-direction: column; gap: 8px; }
 }
+
+/* Beagle pet (比格多栋) */
+.beagle-pet {
+  position: fixed;
+  right: 18px;
+  bottom: 12px;
+  z-index: 20;
+  width: 124px;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.beagle-stage {
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.beagle-stage:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: 14px;
+}
+
+.beagle-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 3px 8px rgba(20, 20, 20, 0.08));
+}
+
+.beagle-bubble {
+  position: absolute;
+  bottom: calc(100% + 14px);
+  right: 0;
+  z-index: 2;
+  transform: translateY(8px) scale(0.9);
+  transform-origin: 62px 100%;
+  opacity: 0;
+  pointer-events: none;
+  white-space: nowrap;
+  font-family: var(--mono);
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.4;
+  padding: 5px 13px;
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--text);
+  border: 1.5px solid var(--accent);
+  box-shadow: var(--shadow);
+  transition: opacity 0.15s ease, transform 0.15s ease, font-size 0.12s ease;
+}
+
+.beagle-bubble::after {
+  content: "";
+  position: absolute;
+  right: 57.5px;
+  bottom: -6px;
+  width: 9px;
+  height: 9px;
+  background: var(--surface);
+  border-right: 1.5px solid var(--accent);
+  border-bottom: 1.5px solid var(--accent);
+  transform: rotate(45deg);
+}
+
+.beagle-bubble.show {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+.beagle-bubble.lv2 { font-size: 16px; padding: 5px 15px; }
+.beagle-bubble.lv3 { font-size: 19px; color: var(--accent); }
+
+.beagle-bubble.lv4 {
+  font-size: 23px;
+  color: var(--accent);
+  border-width: 2px;
+  animation: beagle-bubble-jitter 0.14s linear infinite;
+}
+
+@keyframes beagle-bubble-jitter {
+  0%, 100% { transform: translateY(0) rotate(-3deg); }
+  50% { transform: translateY(-2px) rotate(3deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .beagle-bubble.lv4 { animation: none; }
+}
+
+@media (max-width: 640px) {
+  .beagle-pet { width: 92px; right: 10px; bottom: 8px; }
+  .beagle-bubble { font-size: 12.5px; padding: 4px 10px; transform-origin: 46px 100%; }
+  .beagle-bubble::after { right: 41.5px; }
+  .beagle-bubble.lv2 { font-size: 14px; }
+  .beagle-bubble.lv3 { font-size: 16px; }
+  .beagle-bubble.lv4 { font-size: 19px; }
+}
