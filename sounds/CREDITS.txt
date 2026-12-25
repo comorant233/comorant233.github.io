@@ -1,30 +1,29 @@
-Beagle barks & howls cut and normalized for this homepage pet (比格多栋 wer 音效).
+比格多栋小宠物音效来源说明 / Beagle Duodong pet sound credits
 
-Sources from Freesound (https://freesound.org):
+以下音效均从 B 站比格犬真实叫声视频（werwerwer / 大耳朵怪叫驴 等）中截取的单声或连声 wer 片段，
+经过去直流/高通(105Hz)、静音间隙裁剪、包络淡化与响度归一化处理，仅用于本个人主页宠物互动音效。
+原视频版权归各 UP 主及原拍摄者所有，如有侵权请联系移除。
 
-1. wer1.mp3
-   - Source: "Beagle_Bark_Interior_Hard_Walls 08.wav" (ID 325481)
-   - Author: n_audioman (https://freesound.org/people/n_audioman/sounds/325481/)
-   - License: Creative Commons Attribution 4.0 (CC BY 4.0) https://creativecommons.org/licenses/by/4.0/
-   - Changes: trimmed, high-pass filtered at 115 Hz, loudness normalized, fades applied.
+Sound clips are cut from real beagle "wer" barks/howl videos on Bilibili and processed for use as
+interactive sound effects on this personal homepage. All rights of original videos belong to their creators.
 
-2. mad2.mp3
-   - Source: "Beagle_Bark_Howl_Exterior 11.wav" (ID 325476)
-   - Author: n_audioman (https://freesound.org/people/n_audioman/sounds/325476/)
-   - License: Creative Commons Attribution 4.0 (CC BY 4.0) https://creativecommons.org/licenses/by/4.0/
-   - Changes: trimmed, high-pass filtered at 115 Hz, loudness normalized, fades applied.
+wer1.mp3: 摘自 十万个梗库之：werwerwer #比格 #铲屎官 #宠物 #梗百科 (UP主: 十万个梗库) https://www.bilibili.com/video/BV1VyVS6YEmE 时间点 45.01s–45.50s
+wer2.mp3: 摘自 十万个梗库之：werwerwer #比格 #铲屎官 #宠物 #梗百科 (UP主: 十万个梗库) https://www.bilibili.com/video/BV1VyVS6YEmE 时间点 16.27s–16.53s
+wer3.mp3: 摘自 比格犬，大耳朵怪叫驴 (UP主: 猫居居ju_o) https://www.bilibili.com/video/BV1i6mRznEdj 时间点 112.20s–112.48s
+wer4.mp3: 摘自 大耳朵怪叫驴，只有取错的名字，没有叫错的外号！ (UP主: 喵斯卡ye) https://www.bilibili.com/video/BV1f2opBBE9V 时间点 115.07s–115.51s
+wer5.mp3: 摘自 十万个梗库之：werwerwer #比格 #铲屎官 #宠物 #梗百科 (UP主: 十万个梗库) https://www.bilibili.com/video/BV1VyVS6YEmE 时间点 40.98s–41.20s
+wer6.mp3: 摘自 烤肉werwerwer纯享版！！欢迎提速音频用做手机铃声！ (UP主: 烤肉家的日常werwerwer) https://www.bilibili.com/video/BV1fP411Z7pu 时间点 12.88s–13.21s
+wer7.mp3: 摘自 十万个梗库之：werwerwer #比格 #铲屎官 #宠物 #梗百科 (UP主: 十万个梗库) https://www.bilibili.com/video/BV1VyVS6YEmE 时间点 19.00s–19.64s
+wer8.mp3: 摘自 比格犬，大耳朵怪叫驴 (UP主: 猫居居ju_o) https://www.bilibili.com/video/BV1i6mRznEdj 时间点 43.62s–44.30s
+werwer1.mp3: 摘自 十万个梗库之：werwerwer #比格 #铲屎官 #宠物 #梗百科 (UP主: 十万个梗库) https://www.bilibili.com/video/BV1VyVS6YEmE 时间点 55.22s–55.66s
+werwer2.mp3: 摘自 比格犬，大耳朵怪叫驴 (UP主: 猫居居ju_o) https://www.bilibili.com/video/BV1i6mRznEdj 时间点 98.70s–99.13s
+werwer3.mp3: 摘自 比格犬，大耳朵怪叫驴 (UP主: 猫居居ju_o) https://www.bilibili.com/video/BV1i6mRznEdj 时间点 58.14s–58.58s
+bay1.mp3: 摘自 比格犬，大耳朵怪叫驴 (UP主: 猫居居ju_o) https://www.bilibili.com/video/BV1i6mRznEdj 时间点 113.08s–113.70s
+bay2.mp3: 摘自 十万个梗库之：werwerwer #比格 #铲屎官 #宠物 #梗百科 (UP主: 十万个梗库) https://www.bilibili.com/video/BV1VyVS6YEmE 时间点 21.95s–22.82s
+bay3.mp3: 摘自 十万个梗库之：werwerwer #比格 #铲屎官 #宠物 #梗百科 (UP主: 十万个梗库) https://www.bilibili.com/video/BV1VyVS6YEmE 时间点 31.16s–31.79s
+howl1.mp3: 摘自 比格犬，大耳朵怪叫驴 (UP主: 猫居居ju_o) https://www.bilibili.com/video/BV1i6mRznEdj 时间点 47.62s–48.49s
+howl2.mp3: 摘自 十万个梗库之：werwerwer #比格 #铲屎官 #宠物 #梗百科 (UP主: 十万个梗库) https://www.bilibili.com/video/BV1VyVS6YEmE 时间点 20.61s–21.75s
+howl3.mp3: 摘自 大耳朵怪叫驴，只有取错的名字，没有叫错的外号！ (UP主: 喵斯卡ye) https://www.bilibili.com/video/BV1f2opBBE9V 时间点 0.47s–1.32s
+mad1.mp3: 摘自 比格犬，大耳朵怪叫驴 (UP主: 猫居居ju_o) https://www.bilibili.com/video/BV1i6mRznEdj 时间点 11.16s–12.54s
 
-3. wer2.mp3, wer3.mp3, werwer1.mp3, mad1.mp3
-   - Source: "3_Beagle_Barking_Room_M.wav" (ID 498700)
-   - Author: 16G_Panska_Dolezal_Stepan (https://freesound.org/people/16G_Panska_Dolezal_Stepan/sounds/498700/)
-   - License: Creative Commons 0 (CC0 1.0 Public Domain) https://creativecommons.org/publicdomain/zero/1.0/
-
-4. wer4.mp3, wer5.mp3, wer6.mp3, werwer2.mp3
-   - Source: "Old beagle mutt barking and whining.wav" (ID 240330)
-   - Author: hotdogtornados (https://freesound.org/people/hotdogtornados/sounds/240330/)
-   - License: Creative Commons 0 (CC0 1.0 Public Domain) https://creativecommons.org/publicdomain/zero/1.0/
-
-5. mad3.mp3, mad4.mp3
-   - Source: "Beagle Howling.wav" (ID 456750)
-   - Author: frontiersoundfx (https://freesound.org/people/frontiersoundfx/sounds/456750/)
-   - License: Creative Commons 0 (CC0 1.0 Public Domain) https://creativecommons.org/publicdomain/zero/1.0/
+形象素材说明：beagle/*.webp 抠自比格多栋（暹罗厘普 IP 角色）官方公开表情包原图，仅作个人主页小窗展示，版权归原作者及 IP 方所有。
