@@ -1,29 +1,29 @@
 比格多栋小宠物音效来源说明 / Beagle Duodong pet sound credits
 
-以下音效均从 B 站比格犬真实叫声视频（werwerwer / 大耳朵怪叫驴 等）中截取的单声或连声 wer 片段，
-经过去直流/高通(105Hz)、静音间隙裁剪、包络淡化与响度归一化处理，仅用于本个人主页宠物互动音效。
-原视频版权归各 UP 主及原拍摄者所有，如有侵权请联系移除。
+以下音效均从 B 站比格犬原声视频（无背景音乐、无唱歌段落）中截取的单声、连声 wer 与狼嚎片段，
+经过去直流/高通(105Hz)、静音间隙裁剪、包络淡化与响度归一化处理（部分连声/连珠炮由同一视频内真实吠叫拼接），
+仅用于本个人主页宠物互动音效。原视频版权归各 UP 主及原拍摄者所有，如有侵权请联系移除。
 
-Sound clips are cut from real beagle "wer" barks/howl videos on Bilibili and processed for use as
+Sound clips are cut from raw (no-BGM) beagle "wer" barks/howl videos on Bilibili and processed for use as
 interactive sound effects on this personal homepage. All rights of original videos belong to their creators.
 
-wer1.mp3: 摘自 十万个梗库之：werwerwer #比格 #铲屎官 #宠物 #梗百科 (UP主: 十万个梗库) https://www.bilibili.com/video/BV1VyVS6YEmE 时间点 45.01s–45.50s
-wer2.mp3: 摘自 十万个梗库之：werwerwer #比格 #铲屎官 #宠物 #梗百科 (UP主: 十万个梗库) https://www.bilibili.com/video/BV1VyVS6YEmE 时间点 16.27s–16.53s
-wer3.mp3: 摘自 比格犬，大耳朵怪叫驴 (UP主: 猫居居ju_o) https://www.bilibili.com/video/BV1i6mRznEdj 时间点 112.20s–112.48s
-wer4.mp3: 摘自 大耳朵怪叫驴，只有取错的名字，没有叫错的外号！ (UP主: 喵斯卡ye) https://www.bilibili.com/video/BV1f2opBBE9V 时间点 115.07s–115.51s
-wer5.mp3: 摘自 十万个梗库之：werwerwer #比格 #铲屎官 #宠物 #梗百科 (UP主: 十万个梗库) https://www.bilibili.com/video/BV1VyVS6YEmE 时间点 40.98s–41.20s
-wer6.mp3: 摘自 烤肉werwerwer纯享版！！欢迎提速音频用做手机铃声！ (UP主: 烤肉家的日常werwerwer) https://www.bilibili.com/video/BV1fP411Z7pu 时间点 12.88s–13.21s
-wer7.mp3: 摘自 十万个梗库之：werwerwer #比格 #铲屎官 #宠物 #梗百科 (UP主: 十万个梗库) https://www.bilibili.com/video/BV1VyVS6YEmE 时间点 19.00s–19.64s
-wer8.mp3: 摘自 比格犬，大耳朵怪叫驴 (UP主: 猫居居ju_o) https://www.bilibili.com/video/BV1i6mRznEdj 时间点 43.62s–44.30s
-werwer1.mp3: 摘自 十万个梗库之：werwerwer #比格 #铲屎官 #宠物 #梗百科 (UP主: 十万个梗库) https://www.bilibili.com/video/BV1VyVS6YEmE 时间点 55.22s–55.66s
-werwer2.mp3: 摘自 比格犬，大耳朵怪叫驴 (UP主: 猫居居ju_o) https://www.bilibili.com/video/BV1i6mRznEdj 时间点 98.70s–99.13s
-werwer3.mp3: 摘自 比格犬，大耳朵怪叫驴 (UP主: 猫居居ju_o) https://www.bilibili.com/video/BV1i6mRznEdj 时间点 58.14s–58.58s
-bay1.mp3: 摘自 比格犬，大耳朵怪叫驴 (UP主: 猫居居ju_o) https://www.bilibili.com/video/BV1i6mRznEdj 时间点 113.08s–113.70s
-bay2.mp3: 摘自 十万个梗库之：werwerwer #比格 #铲屎官 #宠物 #梗百科 (UP主: 十万个梗库) https://www.bilibili.com/video/BV1VyVS6YEmE 时间点 21.95s–22.82s
-bay3.mp3: 摘自 十万个梗库之：werwerwer #比格 #铲屎官 #宠物 #梗百科 (UP主: 十万个梗库) https://www.bilibili.com/video/BV1VyVS6YEmE 时间点 31.16s–31.79s
-howl1.mp3: 摘自 比格犬，大耳朵怪叫驴 (UP主: 猫居居ju_o) https://www.bilibili.com/video/BV1i6mRznEdj 时间点 47.62s–48.49s
-howl2.mp3: 摘自 十万个梗库之：werwerwer #比格 #铲屎官 #宠物 #梗百科 (UP主: 十万个梗库) https://www.bilibili.com/video/BV1VyVS6YEmE 时间点 20.61s–21.75s
-howl3.mp3: 摘自 大耳朵怪叫驴，只有取错的名字，没有叫错的外号！ (UP主: 喵斯卡ye) https://www.bilibili.com/video/BV1f2opBBE9V 时间点 0.47s–1.32s
-mad1.mp3: 摘自 比格犬，大耳朵怪叫驴 (UP主: 猫居居ju_o) https://www.bilibili.com/video/BV1i6mRznEdj 时间点 11.16s–12.54s
+wer1.mp3: 摘自 全世界骂人最难听的比格犬【本视频有驱狗功效】 (UP主: 比格犬受害者联盟本盟) https://www.bilibili.com/video/BV1wh411k7zz 时间点 13.01–13.44s
+wer2.mp3: 摘自 全世界骂人最难听的比格犬【本视频有驱狗功效】 (UP主: 比格犬受害者联盟本盟) https://www.bilibili.com/video/BV1wh411k7zz 时间点 13.62–14.00s
+wer3.mp3: 摘自 全世界骂人最难听的比格犬【本视频有驱狗功效】 (UP主: 比格犬受害者联盟本盟) https://www.bilibili.com/video/BV1wh411k7zz 时间点 24.83–25.30s
+wer4.mp3: 摘自 烤肉werwerwer纯享版！！欢迎提速音频用做手机铃声！ (UP主: 烤肉家的日常werwerwer) https://www.bilibili.com/video/BV1fP411Z7pu 时间点 12.80–13.13s
+wer5.mp3: 摘自 Wer wer wer werwer wer werwer wer werwer wer werwer wer werwer wer werwer wer we (UP主: 比格犬受害者联盟本盟) https://www.bilibili.com/video/BV1qq4y1a7mY 时间点 58.40–58.69s
+wer6.mp3: 摘自 如何惹怒一只愤怒比格犬 (UP主: 大脑壳肉球) https://www.bilibili.com/video/BV1zQSFz3Evv 时间点 29.26–29.66s
+wer7.mp3: 摘自 Wer wer wer werwer wer werwer wer werwer wer werwer wer werwer wer werwer wer we (UP主: 比格犬受害者联盟本盟) https://www.bilibili.com/video/BV1qq4y1a7mY 时间点 54.66–55.08s
+wer8.mp3: 摘自 全世界骂人最难听的比格犬【本视频有驱狗功效】 (UP主: 比格犬受害者联盟本盟) https://www.bilibili.com/video/BV1wh411k7zz 时间点 17.49–17.96s
+werwer1.mp3: 摘自 全世界骂人最难听的比格犬【本视频有驱狗功效】 (UP主: 比格犬受害者联盟本盟) https://www.bilibili.com/video/BV1wh411k7zz 时间点 13.03–13.36s 与 13.64–13.94s（拼接）
+werwer2.mp3: 摘自 全世界骂人最难听的比格犬【本视频有驱狗功效】 (UP主: 比格犬受害者联盟本盟) https://www.bilibili.com/video/BV1wh411k7zz 时间点 16.93–17.30s 与 17.52–17.88s（拼接）
+werwer3.mp3: 摘自 烤肉werwerwer纯享版！！欢迎提速音频用做手机铃声！ (UP主: 烤肉家的日常werwerwer) https://www.bilibili.com/video/BV1fP411Z7pu 时间点 31.37–31.63s 与 31.67–31.95s（拼接）
+bay1.mp3: 摘自 全世界骂人最难听的比格犬【本视频有驱狗功效】 (UP主: 比格犬受害者联盟本盟) https://www.bilibili.com/video/BV1wh411k7zz 时间点 9.86–10.66s
+bay2.mp3: 摘自 Wer wer wer werwer wer werwer wer werwer wer werwer wer werwer wer werwer wer we (UP主: 比格犬受害者联盟本盟) https://www.bilibili.com/video/BV1qq4y1a7mY 时间点 57.08–57.70s
+bay3.mp3: 摘自 全世界骂人最难听的比格犬【本视频有驱狗功效】 (UP主: 比格犬受害者联盟本盟) https://www.bilibili.com/video/BV1wh411k7zz 时间点 14.47–15.34s
+howl1.mp3: 摘自 比格叫纯享版～（大狗比格） (UP主: 神奇的Wer) https://www.bilibili.com/video/BV1gvuj6dEvS 时间点 5.12–6.36s
+howl2.mp3: 摘自 比格叫纯享版～（大狗比格） (UP主: 神奇的Wer) https://www.bilibili.com/video/BV1gvuj6dEvS 时间点 14.03–15.22s
+howl3.mp3: 摘自 比格叫纯享版～（大狗比格） (UP主: 神奇的Wer) https://www.bilibili.com/video/BV1gvuj6dEvS 时间点 20.20–21.24s
+mad1.mp3: 摘自 全世界骂人最难听的比格犬【本视频有驱狗功效】 (UP主: 比格犬受害者联盟本盟) https://www.bilibili.com/video/BV1wh411k7zz 时间点 13.01–13.44s、24.83–25.28s、16.91–17.35s、26.64–27.02s、21.18–21.62s、30.69–31.08s（同视频真实吠叫快节奏拼接）
 
 形象素材说明：beagle/*.webp 抠自比格多栋（暹罗厘普 IP 角色）官方公开表情包原图，仅作个人主页小窗展示，版权归原作者及 IP 方所有。
