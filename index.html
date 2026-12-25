@@ -192,19 +192,23 @@
             </g>
             <path d="M233 126 L227 125" stroke="#2b2b2e" stroke-width="8" stroke-linecap="round"/>
 
-            <!-- 张田中 in front basket -->
-            <path d="M254 151 L251 131 M266 150 L262 134" stroke="#6b4a2b" stroke-width="3.5" stroke-linecap="round"/>
-            <g id="tianzhong" transform="translate(281 111.5) rotate(6)" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M-21 0 Q0 -1.8 21 0 C21.5 14, 17 32, 9 50 C5 58, 3 62, 0 62 C-3 62, -5 58, -9 50 C-17 32, -21.5 14, -21 0 Z" fill="#fc9d3e" stroke="#141414" stroke-width="3.2"/>
-              <path d="M-21 0 C-22 -7, -21.5 -13.5, -15 -14 C-11 -14.3, -9 -11.5, -8 -9 C-6.5 -12.5, -4.5 -17, 0 -17 C4.5 -17, 6.5 -12.5, 8 -9 C9 -11.5, 11 -14.3, 15 -14 C21.5 -13.5, 22 -7, 21 0 Q0 -1.8 -21 0 Z" fill="#97c437" stroke="#141414" stroke-width="3.2"/>
-              <path d="M-13.5 17 L-8.3 13.6" stroke="#141414" stroke-width="3" fill="none"/>
-              <path d="M8.3 13.6 L13.5 17" stroke="#141414" stroke-width="3" fill="none"/>
-              <path d="M-14 25.2 Q0 26 14 25.2" stroke="#141414" stroke-width="3.5" fill="none"/>
-              <path d="M-3.8 31.5 L5.2 31.5" stroke="#141414" stroke-width="2.4" fill="none"/>
+            <!-- 车筐与张田中（随车身摇晃） -->
+            <g id="basket-sway">
+              <path d="M254 151 L251 131 M266 150 L262 134" stroke="#6b4a2b" stroke-width="3.5" stroke-linecap="round"/>
+              <g id="tianzhong-sway">
+                <g id="tianzhong" transform="translate(282.5 115) rotate(6) scale(0.88)" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M-21 0 Q0 -1.8 21 0 C21.5 14, 17 32, 9 50 C5 58, 3 62, 0 62 C-3 62, -5 58, -9 50 C-17 32, -21.5 14, -21 0 Z" fill="#fc9d3e" stroke="#141414" stroke-width="3.2"/>
+                  <path d="M-21 0 C-22 -7, -21.5 -13.5, -15 -14 C-11 -14.3, -9 -11.5, -8 -9 C-6.5 -12.5, -4.5 -17, 0 -17 C4.5 -17, 6.5 -12.5, 8 -9 C9 -11.5, 11 -14.3, 15 -14 C21.5 -13.5, 22 -7, 21 0 Q0 -1.8 -21 0 Z" fill="#97c437" stroke="#141414" stroke-width="3.2"/>
+                  <path d="M-13.5 17 L-8.3 13.6" stroke="#141414" stroke-width="3" fill="none"/>
+                  <path d="M8.3 13.6 L13.5 17" stroke="#141414" stroke-width="3" fill="none"/>
+                  <path d="M-14 25.2 Q0 26 14 25.2" stroke="#141414" stroke-width="3.5" fill="none"/>
+                  <path d="M-3.8 31.5 L5.2 31.5" stroke="#141414" stroke-width="2.4" fill="none"/>
+                </g>
+              </g>
+              <path d="M246 154 L298 154 L292 186 L252 186 Z" fill="#f0c48c" stroke="#141414" stroke-width="3.2" stroke-linejoin="round"/>
+              <path d="M250 165 L294 165 M251 175 L293 175 M260 155 L261 185 M271 155 L271 185 M282 155 L281 185" stroke="#c99355" stroke-width="2" stroke-linecap="round"/>
+              <rect x="243" y="149" width="58" height="8" rx="4" fill="#dca364" stroke="#141414" stroke-width="3"/>
             </g>
-            <path d="M246 154 L298 154 L292 186 L252 186 Z" fill="#f0c48c" stroke="#141414" stroke-width="3.2" stroke-linejoin="round"/>
-            <path d="M250 165 L294 165 M251 175 L293 175 M260 155 L261 185 M271 155 L271 185 M282 155 L281 185" stroke="#c99355" stroke-width="2" stroke-linecap="round"/>
-            <rect x="243" y="149" width="58" height="8" rx="4" fill="#dca364" stroke="#141414" stroke-width="3"/>
           </svg>
         </div>
         <div class="cormorant-foot">
@@ -419,6 +423,8 @@
         var bobs = stage.querySelectorAll('.js-bob');
         var road = document.getElementById('cormorant-road');
         var crankArms = document.getElementById('crank-arms');
+        var basketSway = document.getElementById('basket-sway');
+        var tzzSway = document.getElementById('tianzhong-sway');
         var legBack = {
           line: document.getElementById('leg-back-line'),
           fill: document.getElementById('leg-back-fill'),
@@ -485,6 +491,14 @@
 
           solveLeg(legBack, 186 + 15 * sinA, 238 - 15 * cosA, bobY);
           solveLeg(legFront, 186 - 15 * sinA, 238 + 15 * cosA, bobY);
+
+          var shake = 1 + (speed - 1) * 0.4;
+          var swayA = angle * 2;
+          var basketY = -0.5 - 0.6 * shake * (1 + Math.sin(swayA));
+          var basketDeg = 2.6 * shake * Math.sin(swayA);
+          var tzzDeg = 4 * shake * Math.sin(swayA - 0.5);
+          basketSway.setAttribute('transform', 'translate(0 ' + basketY.toFixed(2) + ') rotate(' + basketDeg.toFixed(2) + ' 256 142)');
+          tzzSway.setAttribute('transform', 'rotate(' + tzzDeg.toFixed(2) + ' 282.5 102)');
         }
 
         drawCormorant();
