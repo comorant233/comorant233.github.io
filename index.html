@@ -275,6 +275,7 @@
     </div>
   </footer>
 
+  <script src="https://fastly.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
   <script src="https://fastly.jsdelivr.net/npm/live2d-widgets@1.0.1/dist/autoload.js"></script>
 
   <script>
@@ -522,6 +523,41 @@
           requestAnimationFrame(tickCormorant);
         }
 
+        var tzzEl = document.getElementById('tianzhong');
+        var carrotShapes = null;
+
+        function dropCarrots() {
+          if (reducedMotion || typeof window.confetti !== 'function' || !tzzEl) return;
+          try {
+            if (!carrotShapes) carrotShapes = [confetti.shapeFromText({ text: '🥕', scalar: 3 })];
+            [0, 170].forEach(function (delay, i) {
+              setTimeout(function () {
+                var r = tzzEl.getBoundingClientRect();
+                if (!r.width) return;
+                confetti({
+                  particleCount: i === 0 ? 8 : 6,
+                  angle: 270,
+                  spread: 55,
+                  startVelocity: 6,
+                  decay: 0.91,
+                  gravity: 0.2,
+                  ticks: 110,
+                  drift: 0,
+                  scalar: 2.4,
+                  flat: true,
+                  shapes: carrotShapes,
+                  origin: {
+                    x: (r.left + r.width * 0.5) / window.innerWidth,
+                    y: (r.top + r.height * 0.7) / window.innerHeight
+                  },
+                  zIndex: 30,
+                  disableForReducedMotion: true
+                });
+              }, delay);
+            });
+          } catch (e) {}
+        }
+
         function pokeCormorant() {
           bubble.textContent = quips[quipIndex % quips.length];
           quipIndex += 1;
@@ -529,6 +565,7 @@
           clearTimeout(bubbleTimer);
           bubbleTimer = setTimeout(function () { bubble.classList.remove('show'); }, 2200);
           if (!reducedMotion) boostUntil = performance.now() + 1100;
+          dropCarrots();
           ringBell();
         }
 
