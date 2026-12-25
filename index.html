@@ -530,30 +530,37 @@
           if (reducedMotion || typeof window.confetti !== 'function' || !tzzEl) return;
           try {
             if (!carrotShapes) carrotShapes = [confetti.shapeFromText({ text: '🥕', scalar: 3 })];
-            [0, 170].forEach(function (delay, i) {
+            var offsets = [-44, -22, 0, 22, 44];
+            for (var i = offsets.length - 1; i > 0; i--) {
+              var j = Math.floor(Math.random() * (i + 1));
+              var tmp = offsets[i];
+              offsets[i] = offsets[j];
+              offsets[j] = tmp;
+            }
+            offsets.forEach(function (xOff, i) {
               setTimeout(function () {
                 var r = tzzEl.getBoundingClientRect();
                 if (!r.width) return;
                 confetti({
-                  particleCount: i === 0 ? 8 : 6,
-                  angle: 270,
-                  spread: 55,
-                  startVelocity: 6,
-                  decay: 0.91,
+                  particleCount: 1,
+                  angle: 270 + (Math.random() - 0.5) * 20,
+                  spread: 22,
+                  startVelocity: 4.5 + Math.random() * 1.5,
+                  decay: 0.9,
                   gravity: 0.2,
-                  ticks: 110,
+                  ticks: 95 + Math.floor(Math.random() * 20),
                   drift: 0,
-                  scalar: 2.4,
+                  scalar: 1.05,
                   flat: true,
                   shapes: carrotShapes,
                   origin: {
-                    x: (r.left + r.width * 0.5) / window.innerWidth,
+                    x: (r.left + r.width * 0.5 + xOff) / window.innerWidth,
                     y: (r.top + r.height * 0.7) / window.innerHeight
                   },
                   zIndex: 30,
                   disableForReducedMotion: true
                 });
-              }, delay);
+              }, i * 180 + Math.floor(Math.random() * 30));
             });
           } catch (e) {}
         }
